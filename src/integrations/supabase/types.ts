@@ -14,6 +14,94 @@ export type Database = {
   }
   public: {
     Tables: {
+      resume_document_pages: {
+        Row: {
+          created_at: string
+          document_id: string
+          extracted_text: string
+          id: string
+          image_path: string | null
+          page_number: number
+          uncertain_fields: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          document_id: string
+          extracted_text?: string
+          id?: string
+          image_path?: string | null
+          page_number: number
+          uncertain_fields?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          document_id?: string
+          extracted_text?: string
+          id?: string
+          image_path?: string | null
+          page_number?: number
+          uncertain_fields?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resume_document_pages_document_owner_fk"
+            columns: ["document_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "resume_documents"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
+      resume_documents: {
+        Row: {
+          created_at: string
+          extracted_data: Json | null
+          filename: string
+          id: string
+          mime_type: string
+          page_count: number | null
+          size_bytes: number
+          status: string
+          storage_path: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          extracted_data?: Json | null
+          filename: string
+          id?: string
+          mime_type?: string
+          page_count?: number | null
+          size_bytes: number
+          status?: string
+          storage_path: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          extracted_data?: Json | null
+          filename?: string
+          id?: string
+          mime_type?: string
+          page_count?: number | null
+          size_bytes?: number
+          status?: string
+          storage_path?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       resumes: {
         Row: {
           doc: NonNullable<Json>
