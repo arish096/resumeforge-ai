@@ -1,0 +1,1 @@
+CREATE INDEX resume_document_pages_document_owner_idx ON public.resume_document_pages (document_id, user_id);

@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "eval:patram": "node scripts/patram-eval/evaluate.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

@@ -1,3 +1,6 @@
+## Project conventions
+- Keep reproducible Patram evaluation fixtures and runners under `scripts/patram-eval/` so model quality checks stay separate from the app runtime.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting

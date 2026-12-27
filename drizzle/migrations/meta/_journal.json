@@ -8,6 +8,13 @@
       "when": 1798258541495,
       "tag": "0000_resume_document_storage",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798343504918,
+      "tag": "0001_index_resume_document_pages_owner_fk",
+      "breakpoints": true
     }
   ]
 }

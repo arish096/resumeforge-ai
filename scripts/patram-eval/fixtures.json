@@ -1,0 +1,76 @@
+{
+  "samples": [
+    {
+      "id": "synthetic-student-01",
+      "sourcePages": [
+        {
+          "page": 1,
+          "text": "SAMPLE RESUME — FICTIONAL PERSON. Riya Nair. Email: riya.nair@example.test. Education: Bachelor of Computer Applications, Lakeside College, 2022–2025. Skills: Python, SQL."
+        }
+      ],
+      "fields": [
+        { "path": "personal.fullName", "value": "Riya Nair", "status": "known" },
+        { "path": "personal.email", "value": "riya.nair@example.test", "status": "known" },
+        { "path": "personal.phone", "value": null, "status": "missing" },
+        { "path": "education.0.degree", "value": "Bachelor of Computer Applications", "status": "known" },
+        { "path": "education.0.institution", "value": "Lakeside College", "status": "known" },
+        { "path": "skills.0", "value": "Python", "status": "known" },
+        { "path": "skills.1", "value": "SQL", "status": "known" }
+      ],
+      "queries": [
+        {
+          "id": "degree-and-college",
+          "question": "Which degree and college are listed?",
+          "answer": "Bachelor of Computer Applications at Lakeside College",
+          "supportingPages": [1],
+          "evidence": "Bachelor of Computer Applications, Lakeside College"
+        },
+        {
+          "id": "missing-phone",
+          "question": "What phone number is listed?",
+          "answer": null,
+          "supportingPages": [],
+          "evidence": ""
+        }
+      ]
+    },
+    {
+      "id": "synthetic-professional-02",
+      "sourcePages": [
+        {
+          "page": 1,
+          "text": "SAMPLE RESUME — FICTIONAL PERSON. Omar Das. Product Designer. Experience: Product Designer at Saffron Labs, 20?2–Present. Led usability interviews and prototyping."
+        },
+        {
+          "page": 2,
+          "text": "Education: Bachelor of Design, Northstar Institute, 2018–2022. Certification: Accessibility Foundations, Open Learning, 2023. No telephone number appears on this page."
+        }
+      ],
+      "fields": [
+        { "path": "personal.fullName", "value": "Omar Das", "status": "known" },
+        { "path": "personal.title", "value": "Product Designer", "status": "known" },
+        { "path": "personal.phone", "value": null, "status": "missing" },
+        { "path": "experience.0.company", "value": "Saffron Labs", "status": "known" },
+        { "path": "experience.0.startDate", "value": null, "status": "uncertain" },
+        { "path": "education.0.degree", "value": "Bachelor of Design", "status": "known" },
+        { "path": "certifications.0.name", "value": "Accessibility Foundations", "status": "known" }
+      ],
+      "queries": [
+        {
+          "id": "employer",
+          "question": "Which company is named for the product designer role?",
+          "answer": "Saffron Labs",
+          "supportingPages": [1],
+          "evidence": "Product Designer at Saffron Labs"
+        },
+        {
+          "id": "unclear-date",
+          "question": "What exact year did the role begin?",
+          "answer": null,
+          "supportingPages": [1],
+          "evidence": "20?2–Present"
+        }
+      ]
+    }
+  ]
+}

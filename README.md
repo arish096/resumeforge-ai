@@ -150,14 +150,9 @@ The system is designed to improve:
 
 ### 📥 Resume Import
 
-The platform is designed to support importing an existing resume and converting its information into editable structured data.
+The existing import screen accepts PDF and image files up to 10 MB and sends them to the app's current server-side AI flow for structured extraction. It creates a new resume draft, so existing resumes are not overwritten. The upload review screen currently exposes contact details and summary for editing; other extracted sections are passed into the new draft.
 
-Potential input formats include:
-
-- PDF
-- Resume images
-
-Imported information can be reviewed and edited before generating a new resume.
+The separate Patram document workflow is being prepared. Private Cloud storage and owner-protected document/page records are in place, but the Patram upload, extraction, and question-answering flow is not connected yet because no Patram inference endpoint is deployed.
 
 ---
 
@@ -245,18 +240,53 @@ A structured approach makes it easier to:
 
 ### Backend & Services
 
-- Supabase
-- Database-ready architecture
-- Authentication-ready architecture
+- Lovable Cloud for sign-in, user-owned resume records, and database access policies
+- A private `resume-documents` file bucket (PDF only, up to 10 MB) and owner-scoped document/page tables for the planned Patram workflow
+- TanStack Start server functions for server-side model calls
 
 ### AI Layer
 
-Designed for integration with modern AI models and APIs for:
+Current AI features use the Lovable AI Gateway for:
 
 - Resume content generation
 - Resume improvement
 - ATS analysis
 - Job-specific tailoring
+
+#### BharatGen Patram 1.5 status
+
+Patram 1.5 is the requested document-understanding model. Its Hugging Face model page currently requires access, and public model metadata did not show a serverless Inference Provider mapping when checked. A private Hugging Face Inference Endpoint must be deployed and successfully tested before ResumeForge can call Patram. ResumeForge does not currently have that endpoint or its credentials, and no Patram inference has been tested. See the [Patram model page](https://huggingface.co/bharatgenai/Patram1.5-7B) and [Hugging Face Inference Endpoints](https://huggingface.co/docs/inference-endpoints/quick_start).
+
+After the endpoint is deployed, the server-side integration will need the endpoint URL (`PATRAM_ENDPOINT_URL`) and a narrowly scoped Hugging Face token (`HF_TOKEN`). Do not put either value in browser code or commit credentials. The model's actual request format must be confirmed against a successful endpoint test before the adapter is finalized.
+
+---
+
+## Current Architecture
+
+```text
+React UI (TanStack Start)
+  ├─ ResumeData → modular resume templates → live preview / print-to-PDF
+  ├─ Browser draft store ↔ user-owned Lovable Cloud resumes
+  ├─ Existing AI features → TanStack server functions → Lovable AI Gateway
+  └─ Planned Patram document flow
+       ├─ private PDF bucket + owner-only document/page records (provisioned)
+       └─ Patram inference, extraction, evidence-grounded Q&A (awaiting endpoint)
+```
+
+The deployed web application runs on Cloudflare Workers. It can call a separately hosted inference service from a server function, but it does not host Patram's model weights itself. The shared `ResumeData` shape remains the editor and template source of truth. User documents and supporting page records are separate from resumes and scoped to their owner.
+
+## Setup and Evaluation
+
+Install the project's dependencies with `bun install`, then start the app with `bun run dev` (the preview uses port 8080). `bun run build` runs the production build. Existing Lovable Cloud and AI Gateway connections are managed by the project; do not copy credentials into source files.
+
+The reproducible Patram evaluator accepts manually verified reference fixtures and model predictions:
+
+```bash
+bun run eval:patram -- --self-test
+bun run eval:patram -- --predictions ./patram-predictions.json
+```
+
+Fixtures cover known values, missing fields, uncertain fields, supported page citations, and questions whose answer is absent. The report includes field-level value/status accuracy, exact answer accuracy, citation grounding, and abstention accuracy. `--self-test` checks the metric calculations using the fixture answers; it is not an inference result or a Patram quality score. No real Patram evaluation results exist yet. Replace the synthetic examples with manually verified, permission-cleared resumes before reporting model performance.
 
 ---
 
@@ -270,18 +300,18 @@ Designed for integration with modern AI models and APIs for:
 - [x] Template-based architecture
 - [x] Live resume preview
 - [x] PDF-oriented resume generation
-- [x] Supabase integration foundation
+- [x] Lovable Cloud sign-in and resume synchronization
+- [x] Private document bucket and owner-protected document/page records (infrastructure only)
 
 ### 🔨 In Development
 
 - [ ] Advanced AI resume generation
 - [ ] ATS analyzer
 - [ ] Job-specific resume tailoring
-- [ ] Resume import
+- [x] Existing AI-assisted PDF/image resume import
+- [ ] Patram 1.5 document extraction and page-grounded Q&A (awaiting a deployed/tested endpoint)
 - [ ] Additional professional templates
 - [ ] Improved dashboard
-- [ ] Authentication
-- [ ] Cloud resume storage
 
 ### 🚀 Future
 
@@ -331,9 +361,7 @@ ResumeForge AI follows a few core principles:
 
 **🚧 ResumeForge AI — MVP / In Development**
 
-The project is currently evolving toward a complete resume-building SaaS platform.
-
-The current version demonstrates the product direction and core resume-building experience, while advanced capabilities such as AI generation, ATS analysis, job tailoring, resume import, authentication, and cloud storage are being developed progressively.
+Resume building, templates, PDF export, existing AI writing/analysis, email/Google sign-in, and user-owned resume synchronization are present. Private Patram document storage infrastructure has been provisioned, but the Patram integration and evaluation against real model outputs remain incomplete until a private inference endpoint is deployed and successfully exercised.
 
 ---
 
