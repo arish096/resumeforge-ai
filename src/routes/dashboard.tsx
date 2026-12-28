@@ -64,7 +64,7 @@ function Dashboard() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 py-10 sm:px-6">
           <div>
             <h1 className="text-3xl font-semibold">Welcome to ResumeForge AI</h1>
-            <p className="mt-2 text-muted-foreground">Your resumes are saved privately on this device.</p>
+            <p className="mt-2 text-muted-foreground">Drafts save on this device and sync privately to your account when you’re signed in.</p>
           </div>
           <Button asChild size="lg"><Link to="/builder"><FilePlus2 className="size-4" /> Create New Resume</Link></Button>
         </div>
