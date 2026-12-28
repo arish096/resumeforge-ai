@@ -6,6 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-ResumeForge%20AI-6C63FF?style=for-the-badge&logo=google-chrome&logoColor=white)](https://resumeforge-studio.lovable.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/arish096/resumeforge-ai)
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Demo-red?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/2JGMfXsVu0A)
 
 ![Stars](https://img.shields.io/github/stars/arish096/resumeforge-ai?style=flat-square&logo=github)
 ![Forks](https://img.shields.io/github/forks/arish096/resumeforge-ai?style=flat-square&logo=github)
@@ -373,6 +374,10 @@ Resume building, templates, PDF export, existing AI writing/analysis, email/Goog
 ### 💻 GitHub Repository
 
 [![GitHub Repository](https://img.shields.io/badge/GitHub%20Repository-ResumeForge%20AI-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/arish096/resumeforge-ai)
+
+### ▶️ Demo Video
+
+[![Watch Demo](https://img.shields.io/badge/Watch%20Demo-YouTube-red?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/2JGMfXsVu0A)
 ---
 
 ## 👨‍💻 Creator
