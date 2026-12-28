@@ -173,30 +173,25 @@ The objective is to create an **original design inspired by general visual chara
 
 ## 🖥️ Product Workflow
 
-```text
-User Information
-       │
-       ▼
-Resume Builder
-       │
-       ▼
-Structured Resume Data
-       │
-       ├───────────────┐
-       ▼               ▼
-AI Assistance      Template Engine
-       │               │
-       └───────┬───────┘
-               ▼
-          Live Preview
-               │
-        ┌──────┴──────┐
-        ▼             ▼
-   ATS Analysis   Job Tailoring
-        │             │
-        └──────┬──────┘
-               ▼
-           PDF Export
+```mermaid
+flowchart TD
+    A([User Information]) --> B[Resume Builder]
+    B --> C[(Structured Resume Data)]
+    C --> D[AI Assistance]
+    C --> E[Template Engine]
+    D --> F[Live Resume Preview]
+    E --> F
+    F --> G[ATS Analysis]
+    F --> H[Job-Specific Tailoring]
+    G --> I[Review & Improve]
+    H --> I
+    I --> J([PDF Export])
+
+    classDef startEnd fill:#172554,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
+    classDef core fill:#312E81,stroke:#A78BFA,color:#FFFFFF,stroke-width:1.5px
+    classDef output fill:#164E63,stroke:#38BDF8,color:#FFFFFF,stroke-width:2px
+    class A,J startEnd
+    class B,C,D,E,F,G,H,I core
 ```
 
 ---
@@ -264,14 +259,33 @@ After the endpoint is deployed, the server-side integration will need the endpoi
 
 ## Current Architecture
 
-```text
-React UI (TanStack Start)
-  ├─ ResumeData → modular resume templates → live preview / print-to-PDF
-  ├─ Browser draft store ↔ user-owned Lovable Cloud resumes
-  ├─ Existing AI features → TanStack server functions → Lovable AI Gateway
-  └─ Planned Patram document flow
-       ├─ private PDF bucket + owner-only document/page records (provisioned)
-       └─ Patram inference, extraction, evidence-grounded Q&A (awaiting endpoint)
+```mermaid
+flowchart TB
+    UI[React UI<br/>TanStack Start]
+    DATA[(Shared ResumeData)]
+    TPL[Modular Resume Templates]
+    PREVIEW[Live Preview / Print-to-PDF]
+    DRAFT[Browser Draft Store]
+    CLOUD[(Lovable Cloud<br/>User-owned Resume Records)]
+    SERVER[TanStack Server Functions]
+    AI[Lovable AI Gateway<br/>Current AI Features]
+    DOCS[(Private PDF Bucket<br/>Owner-only Document / Page Records)]
+    PATRAM[Patram 1.5 Inference<br/>Extraction + Evidence-grounded Q&A]
+
+    UI --> DATA
+    DATA --> TPL --> PREVIEW
+    UI <--> DRAFT
+    DRAFT <--> CLOUD
+    UI --> SERVER --> AI
+    UI -. Planned document workflow .-> DOCS
+    DOCS -. Awaiting deployed and tested endpoint .-> PATRAM
+
+    classDef active fill:#172554,stroke:#60A5FA,color:#FFFFFF,stroke-width:1.5px
+    classDef storage fill:#164E63,stroke:#38BDF8,color:#FFFFFF,stroke-width:1.5px
+    classDef pending fill:#3F2B13,stroke:#F59E0B,color:#FFFFFF,stroke-dasharray:5 5
+    class UI,DATA,TPL,PREVIEW,SERVER,AI active
+    class DRAFT,CLOUD,DOCS storage
+    class PATRAM pending
 ```
 
 The deployed web application runs on Cloudflare Workers. It can call a separately hosted inference service from a server function, but it does not host Patram's model weights itself. The shared `ResumeData` shape remains the editor and template source of truth. User documents and supporting page records are separate from resumes and scoped to their owner.
